@@ -1,0 +1,23 @@
+partdown 3
+part "3 kutuplu vidalı klemens" {
+  material "PA66" (density: 1140 kg/m3)
+  color "#2f8f4e"
+  bought
+
+  // Phoenix MKDS 1,5/3-5,08: 15,2 x 9,8 x 13,8 mm. MOSFET bacakları buraya sıkılır, lehim gerekmez.
+  param pitch = 5.08 mm in 5..7.62 mm "Kutup aralığı"
+  param tall = 13.8 mm in 10..18 mm "Yükseklik"
+  // rough: kablo ağzının yüksekliği KiCad modelinden okundu, bilgi kâğıdından değil.
+  param mouth_z = 3.7 mm in 2..6 mm "Ağız yüksekliği"
+
+  sketch profile on xz { side = polygon([[0, 0], [9.8 mm, 0], [9.8 mm, 9.5 mm], [7.5 mm, tall], [2.5 mm, tall], [0, 9.5 mm]]) }
+  case = extrude(profile, 15.2 mm, both: true)
+  sketch mouths_plan on case.left { mouths = repeat(rect(3.8 mm, 4.2 mm, center: [0, mouth_z]), at: [[-pitch, 0], [0, 0], [pitch, 0]]) }
+  mouths = cut(mouths_plan, depth: 8 mm)
+  screws = hole(case.top, at: [[5 mm, -pitch], [5 mm, 0], [5 mm, pitch]], d: 4 mm, depth: 4 mm)
+  sketch slots_plan on xy(tall - 3.99 mm) { slots = repeat(rect(3.4 mm, 0.8 mm), at: [[5 mm, -pitch], [5 mm, 0], [5 mm, pitch]]) }
+  slots = cut(slots_plan, depth: 0.7 mm)
+  color screws.floor "#c3c7cc"
+  color mouths.floor "#c3c7cc"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

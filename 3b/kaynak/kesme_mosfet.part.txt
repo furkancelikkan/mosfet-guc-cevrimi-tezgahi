@@ -1,0 +1,19 @@
+partdown 3
+part "Kesme anahtarı MOSFET" {
+  // rough: parça seçilmedi, TO-220 kılıf varsayıldı. Test edilen MOSFET kısa devre olursa akımı bu keser.
+  material "Epoxy" (density: 2500 kg/m3)
+  color "#1d1f22"
+  bought
+
+  param stand = 4 mm in 3..6 mm "Karttan yükseklik"
+  sketch tab_plan on xy(stand + 0.6 mm) { tab = rect(1.27 mm, 10.42 mm, center: [0.635 mm, 0]) }
+  tab = extrude(tab_plan, 14.4 mm)
+  sketch case_plan on xy(stand) { shape = rect(4.44 mm, 10.42 mm, center: [2.23 mm, 0]) }
+  case = extrude(case_plan, 8.75 mm)
+  sketch leads_plan on xy { leads = repeat(rect(0.5 mm, 0.8 mm, center: [2.78 mm, 0]), at: [[0, -2.54 mm], [0, 0], [0, 2.54 mm]]) }
+  leads = extrude(leads_plan, stand + 1 mm)
+  screw_hole = hole(tab.left, at: [0, stand + 12.3 mm], d: 3.66 mm)
+  color tab "#c3c7cc"
+  color leads "#c3c7cc"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

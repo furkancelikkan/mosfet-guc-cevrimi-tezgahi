@@ -1,0 +1,22 @@
+partdown 3
+part "Kırmızı 4 mm soket" {
+  material "PA66" (density: 1400 kg/m3)
+  color "#d62828"
+  bought
+
+  // rough: laboratuvar kaynağının 4 mm kablosu için panel soketi, ürün seçilmedi. 10 A üstü model seçilmeli.
+  param d = 7.8 mm in 6..12 mm "Panel deliği"
+  sketch collar_plan on xy { disc = circle(d: 11.5 mm) }
+  collar = extrude(collar_plan, 5 mm)
+  sketch rear_plan on xy { disc = circle(d: d) }
+  rear = extrude(rear_plan, 18 mm, down: true)
+  sketch nut_plan on xy(-3 mm) { nut = ngon(6, across: 11 mm) }
+  nut = extrude(nut_plan, 3 mm, down: true)
+  sketch lug_plan on rear.bottom { lug = rect(5 mm, 0.8 mm) }
+  lug = extrude(lug_plan, 8 mm)
+  bore = hole(collar.top, at: [0, 0], d: 4 mm, depth: 18 mm)
+  color bore "#d9b44a"
+  color nut "#c3c7cc"
+  color lug "#c3c7cc"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

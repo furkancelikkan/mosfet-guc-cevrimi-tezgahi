@@ -1,0 +1,21 @@
+partdown 3
+part "Nucleo şerit kablo konnektörü, 2x10" {
+  material "PBT" (density: 1300 kg/m3)
+  color "#26292e"
+  bought
+
+  // KiCad IDC 2x10 modelinden: 33,1 x 9,1 x 9,1 mm.
+  param pins: count = 10 in 5..20 "Sütun sayısı"
+  param pitch = 2.54 mm in 2..2.54 mm "Aralık"
+  let long = 33.1 mm
+  sketch plan on xy { outline = rect(long, 9.1 mm) }
+  case = extrude(plan, 9.1 mm)
+  sketch cavity_plan on case.top { cavity = rect(long - 2.4 mm, 6.4 mm) }
+  cavity = cut(cavity_plan, depth: 6.8 mm)
+  sketch key_plan on case.back { key = rect(4.5 mm, 6 mm, center: [0, 6.2 mm]) }
+  key = cut(key_plan, depth: 1.4 mm)
+  sketch pins_plan on cavity.floor { posts = repeat(rect(0.64 mm, 0.64 mm), at: grid(center: [0, 0], count: [pins, 2], step: [pitch, pitch])) }
+  posts = extrude(pins_plan, 6 mm)
+  color posts "#d9b44a"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

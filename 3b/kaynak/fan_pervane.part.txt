@@ -1,0 +1,21 @@
+partdown 3
+part "Fan pervanesi" {
+  material "PBT" (density: 1300 kg/m3)
+  color "#6b4030"
+  bought
+
+  // rough: kanat biçimi temsili, üreticinin profili değil.
+  param d = 85 mm in 60..110 mm "Çap"
+  param blades: count = 7 in 5..11 "Kanat sayısı"
+
+  sketch hub_plan on xy { disc = circle(d: 38 mm) }
+  hub = extrude(hub_plan, 18 mm)
+  sketch blade_plan on yz(15 mm) {
+    foil = polygon([[-9 mm, 1 mm], [-6.5 mm, 1 mm], [9 mm, 17 mm], [6.5 mm, 17 mm]])
+  }
+  blade = extrude(blade_plan, d / 2 - 15.5 mm)
+  other_blades = spin(blade, count: blades, about: z)
+  sketch outer_plan on xy(18 mm) { rim = circle(d: d) }
+  trim = cut(outer_plan, outside: true)
+  frame axle = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

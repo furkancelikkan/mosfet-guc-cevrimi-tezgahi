@@ -1,0 +1,35 @@
+partdown 3
+part "Soğutucu" {
+  material "6061-T6"
+  color "#33363b"
+  bought
+
+  // Fischer SK 92/100: 100 x 100 x 40 mm.
+  param side = 100 mm in 80..120 mm "Kenar"
+  param tall = 40 mm in 30..60 mm "Yükseklik"
+  // rough: kanat profili çizimi bulunamadı. Taban ve kanatlar 0,535 kg ağırlığa göre seçildi.
+  param base_t = 10 mm in 8..14 mm "Taban"
+  param fin_t = 2.5 mm in 1..4 mm "Kanat kalınlığı"
+  param fins: count = 13 in 7..20 "Kanat sayısı"
+
+  sketch profile on xz {
+    base = rect(side, base_t, center: [0, tall - base_t / 2])
+    fin = rect(fin_t, tall - base_t + 1 mm, center: [0, (tall - base_t + 1 mm) / 2])
+    comb = repeat(fin, at: row(from: [-(side - fin_t) / 2, 0], to: [(side - fin_t) / 2, 0], count: fins))
+    outline = base + comb
+  }
+  body = extrude(profile, side, both: true)
+
+  // MOSFET vidaları.
+  dut_taps = hole(body.top, at: [[35.21 mm, -16 mm], [35.21 mm, 16 mm]], thread: "M3", depth: 9 mm)
+  // Termostat vidaları.
+  thermo_taps = hole(body.top, at: [[-15 mm, -11.9 mm], [-15 mm, 11.9 mm]], thread: "M3", depth: 8 mm)
+  // Hava kanalına yan bağlantı.
+  right_taps = hole(body.right, at: [[-35 mm, 33 mm], [35 mm, 33 mm]], thread: "M3", depth: 10 mm)
+  left_taps = hole(body.left, at: [[-35 mm, 33 mm], [35 mm, 33 mm]], thread: "M3", depth: 10 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame dut_a = place(body.top, at: [35.21 mm, -16 mm])
+  frame dut_b = place(body.top, at: [35.21 mm, 16 mm])
+  frame thermo_seat = place(body.top, at: [-15 mm, 0])
+}

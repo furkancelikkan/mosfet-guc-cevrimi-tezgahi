@@ -1,0 +1,14 @@
+partdown 3
+part "Osiloskop test noktası" {
+  material "Phosphor bronze" (density: 8800 kg/m3)
+  color "#c3c7cc"
+  bought
+
+  // rough: halka test noktası, ölçüsü yaklaşık.
+  param wide = 2.8 mm in 2..4 mm "Halka açıklığı"
+  loop = tube(along: [[-wide / 2, 0, 0], [-wide / 2, 0, 4 mm], [wide / 2, 0, 4 mm], [wide / 2, 0, 0]], d: 0.8 mm, bend: 1.2 mm)
+  sketch bead_plan on xy { bead = rect(4 mm, 1.8 mm, corner: 0.8 mm) }
+  bead = extrude(bead_plan, 1.4 mm)
+  color bead "#c8322f"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

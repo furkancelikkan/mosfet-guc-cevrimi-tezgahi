@@ -1,0 +1,17 @@
+partdown 3
+part "Acil durdurma başlığı" {
+  material "ABS"
+  color "#d62828"
+  bought
+
+  // rough: 22 mm sınıfı, 40 mm mantar başlı buton. Dış ölçüler ürün seçilince güncellenmeli.
+  param head_d = 40 mm in 30..60 mm "Baş çapı"
+
+  sketch stem_plan on xy(7.01 mm) { disc = circle(d: 23 mm) }
+  stem = extrude(stem_plan, 6 mm)
+  sketch cap_plan on stem.top { disc = circle(d: head_d) }
+  cap = extrude(cap_plan, 13 mm)
+  bore = hole(stem.bottom, at: [0, 0], d: 18.6 mm, depth: 6 mm)
+  round_cap = fillet(edges(cap.top, cap.sides), 7 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,24 @@
+partdown 3
+part "Güç kartı ayağı" {
+  material "PETG"
+  color "#aeb6c0"
+  made by print(walls: 3, infill: 30)
+  or made by laser, material "6061-T6"
+
+  // Kartı soğutucu hizasına kaldırır, Nucleo altında kalır.
+  param height = 74.5 mm in 60..90 mm "Yükseklik"
+  param span = 108 mm in 100..120 mm "Açıklık"
+  param thick = 8 mm in 7..12 mm "Kalınlık"
+  param leg = 12 mm in 10..16 mm "Bacak genişliği"
+
+  sketch side_view on yz {
+    outline = rect(span, height, center: [0, height / 2])
+    window = path([-span / 2 + leg, 0], line([span / 2 - leg, 0]), line([span / 2 - leg, height - 30 mm]), line([span / 2 - leg - 20 mm, height - 10 mm]), line([-span / 2 + leg + 20 mm, height - 10 mm]), line([-span / 2 + leg, height - 30 mm]))
+    arch = outline - window
+  }
+  arch = extrude(side_view, thick, both: true)
+  board_taps = hole(arch.top, at: [[0, -50 mm], [0, 50 mm]], thread: "M3", depth: 10 mm)
+  floor_taps = hole(arch.bottom, at: [[0, -48 mm], [0, 48 mm]], thread: "M3", depth: 10 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame top = place(origin: [0, 0, height], z: [0, 0, 1])
+}

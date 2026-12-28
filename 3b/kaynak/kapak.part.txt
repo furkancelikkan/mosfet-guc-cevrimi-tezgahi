@@ -1,0 +1,46 @@
+partdown 3
+part "Kapak çerçevesi" {
+  material "PETG"
+  color "#d5d9de"
+  made by print(walls: 3, infill: 20)
+  or made by laser then bend, material "6061-T6"
+  or made by injection_mold, material "ABS"
+
+  param width = 240 mm in 230..250 mm "Genişlik"
+  param depth = 190 mm in 180..220 mm "Derinlik"
+  param tall = 40 mm in 35..60 mm "Yükseklik"
+  param wall = 3 mm in 2.4..5 mm "Duvar"
+  param gap = 0.3 mm in 0.2..0.6 mm "Oturma boşluğu"
+
+  sketch plan on xy { outline = rect(width, depth, corner: 8 mm) }
+  box = extrude(plan, tall)
+  inside = shell(open: box.bottom, wall: wall, except: [[box.top, 6 mm]])
+
+  // Saydam pencerenin açıklığı.
+  sketch opening_plan on box.top { opening = rect(196 mm, 146 mm, corner: 6 mm) }
+  opening = cut(opening_plan, depth: 6 mm)
+  window_taps = hole(box.top, at: [[-103 mm, -78 mm], [0, -78 mm], [103 mm, -78 mm], [-103 mm, 78 mm], [0, 78 mm], [103 mm, 78 mm]], thread: "M3", depth: 6 mm)
+
+  // Gövdenin içine oturan dudak.
+  sketch band_plan on xy { band = rect(width - 2 mm, depth - 2 mm, corner: 7 mm) - rect(width - 2 * wall - 4.6 mm, depth - 2 * wall - 4.6 mm, corner: 3 mm) }
+  band = extrude(band_plan, 4 mm)
+  sketch lip_plan on xy(-4 mm) { lip = rect(width - 2 * wall - 2 * gap, depth - 2 * wall - 2 * gap, corner: 4.7 mm) - rect(width - 2 * wall - 4.6 mm, depth - 2 * wall - 4.6 mm, corner: 3 mm) }
+  lip = extrude(lip_plan, 4.5 mm)
+
+  // Soldaki hava kanalı kulağına yer açar.
+  sketch relief_plan on xy(4.01 mm) { relief = rect(6 mm, 96 mm, center: [-width / 2 + wall + 3 mm, 0]) }
+  relief = cut(relief_plan, depth: 9 mm)
+  // Kapak kapanınca anahtara basan dil.
+  sketch tongue_plan on xy(-14 mm) { tongue = rect(4 mm, 14 mm, center: [width / 2 - wall - gap - 2 mm, 65 mm]) }
+  tongue = extrude(tongue_plan, 14.4 mm)
+
+  // Kapak içi hava yarıkları.
+  sketch vents_plan on xz {
+    one = slot(from: [-95 mm, 12 mm], to: [-95 mm, 26 mm], width: 4 mm)
+    vents = repeat(one, at: row(from: [0, 0], to: [66 mm, 0], count: 8))
+  }
+  vents = cut(vents_plan)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame window_seat = place(origin: [0, 0, tall], z: [0, 0, 1])
+}

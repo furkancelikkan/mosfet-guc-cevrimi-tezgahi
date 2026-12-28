@@ -1,0 +1,40 @@
+partdown 3
+part "Test edilen MOSFET, IRF520N" {
+  // rough: kılıf tek parça sayıldı, kütlesi bilgi kâğıdından alınmadı.
+  material "Epoxy" (density: 2500 kg/m3)
+  color "#1d1f22"
+  bought
+
+  // Infineon IRF520N, TO-220AB. Başlangıç noktası sırt düzleminde vida deliğinin ortası.
+  param wide = 10.42 mm in 10..11 mm "Genişlik"
+  param long = 15.04 mm in 14.5..16 mm "Gövde boyu"
+  param thick = 4.45 mm in 4.2..4.7 mm "Kalınlık"
+  param tab_t = 1.27 mm in 1.2..1.35 mm "Sırt levhası"
+  param lead_z = 2.78 mm in 2.6..2.95 mm "Bacak yüksekliği"
+  let hole_x = 2.75 mm
+  let end_x = long - hole_x
+
+  sketch tab_plan on xy { tab = rect(long - 0.6 mm, wide, center: [(long - 0.6 mm) / 2 - hole_x, 0]) }
+  tab = extrude(tab_plan, tab_t)
+  sketch case_plan on xy(0.01 mm) { shape = rect(8.75 mm, wide, center: [end_x - 8.75 mm / 2, 0]) }
+  case = extrude(case_plan, thick - 0.01 mm)
+  screw_hole = hole(tab.top.near([0, 0, tab_t]), at: [0, 0], d: 3.66 mm)
+
+  // Üç bacak, klemens aralığına uysun diye 2,54'ten 5,08 mm'ye açılır.
+  sketch leads_plan on xy(lead_z - 0.25 mm) {
+    drain = stroke([[end_x - 1 mm, 0], [25.79 mm, 0]], width: 0.8 mm)
+    gate = stroke([[end_x - 1 mm, -2.54 mm], [14.8 mm, -2.54 mm], [17.3 mm, -5.08 mm], [24.7 mm, -5.08 mm]], width: 0.8 mm)
+    source = stroke([[end_x - 1 mm, 2.54 mm], [14.8 mm, 2.54 mm], [17.3 mm, 5.08 mm], [24.7 mm, 5.08 mm]], width: 0.8 mm)
+    leads = drain + gate + source
+  }
+  leads = extrude(leads_plan, 0.5 mm)
+
+  sketch mark on case.top at [end_x - 4.4 mm, 0, thick] { words = turn(text("IRF520N", height: 1.5 mm, font: bold, at: [0, -0.7 mm], align: center), 90 deg) }
+  marking = cut(mark, depth: 0.05 mm)
+
+  color tab "#c3c7cc"
+  color leads "#c3c7cc"
+  color marking.floor "#e8eaed"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame lug_seat = place(origin: [0, 0, tab_t], z: [0, 0, 1])
+}

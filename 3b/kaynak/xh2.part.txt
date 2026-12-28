@@ -1,0 +1,17 @@
+partdown 3
+part "2 kutuplu sensör konnektörü, JST XH" {
+  material "PA66" (density: 1140 kg/m3)
+  color "#eceae2"
+  bought
+
+  // KiCad JST XH modelinden: 7,4 x 5,75 x 7 mm.
+  param wide = 7.4 mm in 7..8 mm "Genişlik"
+  sketch plan on xy { outline = rect(wide, 5.75 mm) }
+  case = extrude(plan, 7 mm)
+  sketch cavity_plan on case.top { cavity = rect(wide - 1.8 mm, 4 mm) }
+  cavity = cut(cavity_plan, depth: 5.4 mm)
+  sketch pins_plan on cavity.floor { posts = repeat(rect(0.64 mm, 0.64 mm), at: [[-1.25 mm, 0], [1.25 mm, 0]]) }
+  posts = extrude(pins_plan, 4.4 mm)
+  color posts "#c3c7cc"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Yaylı Kelvin pimi" {
+  material "360 brass"
+  color "#d9b44a"
+  bought
+
+  // rough: yaylı pim, ürün seçilmedi. Boy, bacağın alt yüzüne değecek kadar.
+  param reach = 3.43 mm in 2..6 mm "Kart üstü boy"
+  param d = 1.5 mm in 1..2 mm "Çap"
+  sketch tube_plan on xy(-2.8 mm) { disc = circle(d: d) }
+  barrel = extrude(tube_plan, 2.8 mm + reach - 1.2 mm)
+  sketch tip_plan on barrel.top { disc = circle(d: 0.9 mm) }
+  tip = extrude(tip_plan, 1.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

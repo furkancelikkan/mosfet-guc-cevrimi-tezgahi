@@ -1,0 +1,23 @@
+partdown 3
+part "Acil durdurma kontak gövdesi" {
+  material "ABS"
+  color "#3a3f46"
+  bought
+
+  // rough: 22 mm sınıfı, 40 mm mantar başlı buton. Dış ölçüler ürün seçilince güncellenmeli.
+  param panel = 3 mm in 1..6 mm "Panel kalınlığı"
+  param behind = 45 mm in 30..60 mm "Panel arkası derinlik"
+
+  sketch bezel_plan on xy { disc = circle(d: 30 mm) }
+  bezel = extrude(bezel_plan, 3 mm)
+  sketch neck_plan on bezel.top { disc = circle(d: 18 mm) }
+  neck = extrude(neck_plan, 4 mm)
+  sketch barrel_plan on xy { disc = circle(d: 22 mm) }
+  barrel = extrude(barrel_plan, 14 mm, down: true)
+  sketch nut_plan on xy(-panel) { disc = circle(d: 29 mm) }
+  nut = extrude(nut_plan, 5 mm, down: true)
+  sketch block_plan on xy(-13 mm) { block = rect(30 mm, 30 mm, corner: 2 mm) }
+  block = extrude(block_plan, behind - 13 mm, down: true)
+  color bezel "#f2c230"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

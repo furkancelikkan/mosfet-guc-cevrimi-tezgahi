@@ -1,0 +1,18 @@
+partdown 3
+part "Bıçak sigorta ve yuvası" {
+  material "PA66" (density: 1140 kg/m3)
+  color "#202327"
+  bought
+
+  // Yuva Keystone 3568: 16 x 6,7 x 7,4 mm. rough: üstündeki mini bıçak sigortanın biçimi temsili.
+  param tall = 7.4 mm in 6..10 mm "Yuva yüksekliği"
+  sketch base_plan on xy { outline = rect(16 mm, 6.7 mm, corner: 0.6 mm) }
+  base = extrude(base_plan, tall)
+  sketch fuse_plan on base.top { outline = rect(10.9 mm, 3.6 mm, corner: 0.5 mm) }
+  fuse = extrude(fuse_plan, 8.5 mm)
+  sketch mark on fuse.top { words = text("15", height: 2 mm, font: bold, at: [0, -1 mm], align: center) }
+  marking = cut(mark, depth: 0.1 mm)
+  color fuse "#2f6fd0"
+  color marking.floor "#ffffff"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

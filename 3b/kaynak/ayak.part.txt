@@ -1,0 +1,15 @@
+partdown 3
+part "Kauçuk ayak" {
+  material "Rubber" (density: 1200 kg/m3)
+  color "#26282c"
+  bought
+
+  // rough: yapışkanlı kauçuk ayak, ürün seçilmedi. Boy, fanın altında hava boşluğu bırakır.
+  param tall = 18 mm in 12..30 mm "Boy"
+  param d = 20 mm in 15..30 mm "Çap"
+
+  sketch plan on xy { disc = circle(d: d) }
+  foot = extrude(plan, tall)
+  edge = chamfer(edges(foot.top, foot.sides), 2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

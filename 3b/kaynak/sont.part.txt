@@ -1,0 +1,16 @@
+partdown 3
+part "Akım ölçüm şöntü, 10 mΩ" {
+  material "Ceramic" (density: 3800 kg/m3)
+  color "#22262b"
+  bought
+
+  // 2512 kılıf: 6,3 x 3,2 mm. rough: yükseklik 0,6 mm varsayıldı, parça seçilmedi.
+  param long = 6.3 mm in 6..6.6 mm "Boy"
+  param wide = 3.2 mm in 3..3.4 mm "Genişlik"
+  sketch plan on xy { outline = rect(long, wide) }
+  chip = extrude(plan, 0.6 mm)
+  sketch ends_plan on xy { ends = rect(1 mm, wide + 0.1 mm, center: [-long / 2 + 0.5 mm, 0]) + rect(1 mm, wide + 0.1 mm, center: [long / 2 - 0.5 mm, 0]) }
+  ends = extrude(ends_plan, 0.7 mm)
+  color ends "#c3c7cc"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

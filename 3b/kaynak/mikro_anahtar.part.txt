@@ -1,0 +1,25 @@
+partdown 3
+part "Kapak anahtarı" {
+  material "PBT" (density: 1300 kg/m3)
+  color "#2b2f36"
+  bought
+
+  // Omron SS-5GL, kollu tip: 19,8 x 10,2 x 6,4 mm, delik aralığı 9,5 mm, kol 8,8 ± 0,8 mm'de basar, en az 1,2 mm fazla yol kaldırır.
+  // rough: kolun menteşe yeri yaklaşık, kol basılı çizildi. Başlangıç noktası duvar yüzünde iki deliğin ortası, x boy yönü.
+  param op = 8 mm in 7.6..8.8 mm "Basılı kol yüksekliği"
+  sketch plan on xy { outline = rect(19.8 mm, 10.2 mm, center: [0, 2.2 mm]) }
+  case = extrude(plan, 6.4 mm)
+  screws = hole(case.top, at: [[-4.75 mm, 0], [4.75 mm, 0]], d: 2.4 mm)
+  sketch button_plan on xy(1.95 mm) { button = rect(2.5 mm, op - 7.2 mm, center: [-2 mm, 7 mm + (op - 7.2 mm) / 2]) }
+  button = extrude(button_plan, 2.5 mm)
+  sketch lever_plan on xy(1.4 mm) { lever = polygon([[-9 mm, 7.2 mm], [-8.7 mm, 7.2 mm], [-8.7 mm, op - 0.3 mm], [6 mm, op - 0.3 mm], [6 mm, op], [-9 mm, op]]) }
+  lever = extrude(lever_plan, 3.6 mm)
+  sketch terms_plan on xy(1.6 mm) { terms = repeat(rect(0.5 mm, 7 mm, center: [0, -6 mm]), at: [[-8 mm, 0], [0.8 mm, 0], [8 mm, 0]]) }
+  terms = extrude(terms_plan, 3.2 mm)
+  color button "#d62828"
+  color lever "#c3c7cc"
+  color terms "#c3c7cc"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame nut_a = place(origin: [-4.75 mm, 0, 6.4 mm], z: [0, 0, 1])
+  frame nut_b = place(origin: [4.75 mm, 0, 6.4 mm], z: [0, 0, 1])
+}

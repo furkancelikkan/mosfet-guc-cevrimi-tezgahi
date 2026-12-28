@@ -1,0 +1,17 @@
+partdown 3
+part "Saydam pencere" {
+  material "Polycarbonate" (density: 1200 kg/m3)
+  color "#cfe6f2"
+  made by cnc_router
+  or made by laser
+  or made by saw then drill
+
+  param width = 216 mm in 210..230 mm "Genişlik"
+  param depth = 166 mm in 160..200 mm "Derinlik"
+  param thick = 3 mm in 2..5 mm "Kalınlık"
+  sketch plan on xy { outline = rect(width, depth, corner: 5 mm) }
+  sheet = extrude(plan, thick)
+  screws = hole(sheet.top, at: [[-103 mm, -78 mm], [0, -78 mm], [103 mm, -78 mm], [-103 mm, 78 mm], [0, 78 mm], [103 mm, 78 mm]], d: 3.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame heads = axis(screws, at: sheet.top)
+}

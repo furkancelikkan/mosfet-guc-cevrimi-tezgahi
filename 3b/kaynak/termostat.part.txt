@@ -1,0 +1,25 @@
+partdown 3
+part "Bimetal termostat" {
+  material "Phenolic" (density: 1500 kg/m3)
+  color "#2a211d"
+  bought
+
+  // rough: KSD301 tipi. Delik aralığı ve gövde ölçüleri doğrulanmadı, sipariş öncesi ölçülmeli.
+  param pitch = 23.8 mm in 20..30 mm "Delik aralığı"
+  sketch flange_plan on xy {
+    disc = circle(d: 16 mm)
+    ear = slot(from: [0, -pitch / 2], to: [0, pitch / 2], width: 7 mm)
+    plate = disc + ear
+  }
+  flange = extrude(flange_plan, 0.8 mm)
+  sketch case_plan on xy(0.8 mm) { disc = circle(d: 15.5 mm) }
+  case = extrude(case_plan, 9 mm)
+  sketch tabs_plan on case.top { tabs = repeat(rect(0.8 mm, 6.3 mm), at: [[-4 mm, 0], [4 mm, 0]]) }
+  tabs = extrude(tabs_plan, 8 mm)
+  screws = hole(flange.top.near([0, pitch / 2, 0.8 mm]), at: [[0, -pitch / 2], [0, pitch / 2]], d: 3.4 mm)
+  color flange "#c3c7cc"
+  color tabs "#c3c7cc"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame screw_a = place(origin: [0, -pitch / 2, 0.8 mm], z: [0, 0, 1])
+  frame screw_b = place(origin: [0, pitch / 2, 0.8 mm], z: [0, 0, 1])
+}

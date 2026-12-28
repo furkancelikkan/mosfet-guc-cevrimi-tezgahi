@@ -1,0 +1,18 @@
+partdown 3
+part "12 V DC jak" {
+  material "PA66" (density: 1140 kg/m3)
+  color "#202327"
+  bought
+
+  // KiCad barrel jack modelinden: 9,3 x 14,2 x 10,7 mm, ağız ortası 6,4 mm. Fan ve kapı sürücüleri için.
+  param wide = 9.3 mm in 9..10 mm "Genişlik"
+  sketch front_view on xz {
+    outline = rect(wide, 6.4 mm, center: [0, 3.2 mm]) + rect(wide, 6 mm, center: [0, 7.7 mm], corner: 1.5 mm)
+  }
+  case = extrude(front_view, 14.2 mm)
+  bore = hole(case.back, at: [0, 6.4 mm], d: 6.3 mm, depth: 10 mm)
+  sketch pin_plan on xz(10 mm) { pin = circle(d: 2.1 mm, center: [0, 6.4 mm]) }
+  pin = extrude(pin_plan, 9 mm, down: true)
+  color pin "#c3c7cc"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

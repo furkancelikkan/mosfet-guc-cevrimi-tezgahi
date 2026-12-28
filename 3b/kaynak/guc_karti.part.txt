@@ -1,0 +1,61 @@
+partdown 3
+part "Güç kartı" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#0f5c3a"
+  made by "PCB"
+  or made by "PCB" then solder
+
+  // rough: yerleşim taslağı. Şema ve bakır yolları henüz çizilmedi, delikler sadece montaj ve Kelvin pimleri için.
+  param width = 116 mm in 110..125 mm "Genişlik"
+  param depth = 110 mm in 100..120 mm "Derinlik"
+  param thick = 1.6 mm in 1.2..2 mm "Kalınlık"
+
+  sketch plan on xy { outline = rect(width, depth, corner: 3 mm) }
+  board = extrude(plan, thick)
+  mounts = hole(board.top, at: [[-47 mm, -50 mm], [-47 mm, 50 mm], [51.5 mm, -50 mm], [51.5 mm, 50 mm]], d: 3.2 mm)
+  // Drain ve source bacaklarına alttan basan yaylı pimler.
+  pin_holes = hole(board.top, at: [[-56.2 mm, -16 mm], [-56.2 mm, -10.92 mm], [-56.2 mm, 16 mm], [-56.2 mm, 21.08 mm]], d: 1.6 mm)
+
+  sketch silk on board.top {
+    arm_a = text("KOL A", height: 2.6 mm, font: bold, at: [-38 mm, -28.5 mm], align: center)
+    arm_b = text("KOL B", height: 2.6 mm, font: bold, at: [-38 mm, 29 mm], align: center)
+    title = text("GÜÇ KARTI", height: 3 mm, font: bold, at: [25 mm, -14 mm], align: center)
+    supply = text("6 V", height: 2.6 mm, font: bold, at: [35 mm, 38 mm], align: center)
+  }
+  print_silk = cut(silk, depth: 0.05 mm)
+  color print_silk.floor "#f4f6f5"
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame mount_screws = axis(mounts, at: board.top)
+  frame pins = axis(pin_holes, at: board.top)
+  frame term_a = place(board.top, at: [-54.5 mm, -16 mm])
+  frame term_b = place(board.top, at: [-54.5 mm, 16 mm])
+  frame shunt_a = place(board.top, at: [-39 mm, -8 mm])
+  frame shunt_b = place(board.top, at: [-39 mm, 8 mm])
+  frame switch_a = place(board.top, at: [-26 mm, -16 mm])
+  frame switch_b = place(board.top, at: [-26 mm, 16 mm])
+  frame driver_a = place(board.top, at: [-12 mm, -16 mm])
+  frame driver_b = place(board.top, at: [-12 mm, 16 mm])
+  frame amp_a = place(board.top, at: [-26 mm, -3 mm])
+  frame amp_b = place(board.top, at: [-26 mm, 3 mm])
+  frame cap = place(board.top, at: [8 mm, 18 mm])
+  frame fuse = place(board.top, at: [26 mm, 26 mm])
+  frame supply_term = place(board.top, at: [57 mm, 26 mm])
+  frame dc_jack = place(board.top, at: [8 mm, 55 mm])
+  frame ribbon = place(board.top, at: [5 mm, -46 mm])
+  frame ntc_a = place(board.top, at: [-36 mm, -48 mm])
+  frame ntc_b = place(board.top, at: [-27 mm, -48 mm])
+  frame thermo = place(board.top, at: [-18 mm, -48 mm])
+  frame stop = place(board.top, at: [31 mm, -48 mm])
+  frame cover_sw = place(board.top, at: [40 mm, -48 mm])
+  frame fan = place(board.top, at: [-30 mm, 48 mm])
+  frame led_1 = place(board.top, at: [40 mm, -30 mm])
+  frame led_2 = place(board.top, at: [47 mm, -30 mm])
+  frame led_3 = place(board.top, at: [33 mm, -30 mm])
+  frame tp_1 = place(board.top, at: [-8 mm, 0])
+  frame tp_2 = place(board.top, at: [0, 0])
+  frame tp_3 = place(board.top, at: [8 mm, 0])
+  frame tp_4 = place(board.top, at: [16 mm, 0])
+  frame tp_5 = place(board.top, at: [24 mm, 0])
+  frame tp_6 = place(board.top, at: [32 mm, 0])
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "Fan konnektörü" {
+  material "PA66" (density: 1140 kg/m3)
+  color "#eceae2"
+  bought
+
+  // KiCad 3 pinli fan modelinden: 7,7 x 5,8 x 10 mm.
+  param wide = 7.7 mm in 7..11 mm "Genişlik"
+  sketch plan on xy { outline = rect(wide, 5.8 mm) }
+  case = extrude(plan, 3.2 mm)
+  sketch wall_plan on case.top { wall = rect(5 mm, 1 mm, center: [0, 2.4 mm]) }
+  wall = extrude(wall_plan, 6.8 mm)
+  sketch pins_plan on case.top { posts = repeat(rect(0.64 mm, 0.64 mm), at: [[-2.54 mm, -0.5 mm], [0, -0.5 mm], [2.54 mm, -0.5 mm]]) }
+  posts = extrude(pins_plan, 6 mm)
+  color posts "#c3c7cc"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

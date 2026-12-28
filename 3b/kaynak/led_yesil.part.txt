@@ -1,0 +1,14 @@
+partdown 3
+part "Yeşil durum LED'i" {
+  material "Epoxy" (density: 1200 kg/m3)
+  color "#35c46a"
+  bought
+
+  // rough: standart 3 mm LED, parça seçilmedi.
+  param d = 3 mm in 3..5 mm "Çap"
+  sketch flange_plan on xy { disc = circle(d: d + 0.8 mm) }
+  flange = extrude(flange_plan, 1 mm)
+  sketch half on xz { dome = path([0, 0.5 mm], line([d / 2, 0.5 mm]), line([d / 2, 3.8 mm]), arc([0, 3.8 mm + d / 2], center: [0, 3.8 mm], way: ccw)) }
+  lens = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

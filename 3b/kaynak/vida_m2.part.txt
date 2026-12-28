@@ -1,0 +1,15 @@
+partdown 3
+part "M2 vida" {
+  material "304 stainless"
+  color "#a9afb7"
+  designation "ISO 4762 M2 x {length:mm}"
+  bought
+
+  param length = 12 mm in 10..16 mm "Boy"
+  sketch shank_plan on xy { rod = circle(d: 2 mm) }
+  shank = extrude(shank_plan, length, down: true)
+  sketch head_plan on xy { disc = circle(d: 3.8 mm) }
+  head = extrude(head_plan, 2 mm)
+  socket_hole = hole(head.top, at: [0, 0], d: 1.6 mm, depth: 1 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

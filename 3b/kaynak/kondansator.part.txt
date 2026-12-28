@@ -1,0 +1,17 @@
+partdown 3
+part "Elektrolitik kondansatör" {
+  // rough: giriş kondansatörü, değeri ve parçası seçilmedi.
+  material "Aluminum" (density: 1800 kg/m3)
+  color "#23365c"
+  bought
+
+  param d = 12.5 mm in 8..18 mm "Çap"
+  param tall = 20 mm in 12..25 mm "Boy"
+  sketch plan on xy { disc = circle(d: d) }
+  can = extrude(plan, tall)
+  edge = fillet(edges(can.top, can.sides), 0.8 mm)
+  sketch cross on can.top { bars = rect(7 mm, 0.5 mm) + rect(0.5 mm, 7 mm) }
+  vent = cut(cross, depth: 0.3 mm)
+  color can.top "#c3c7cc"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,23 @@
+partdown 3
+part "NTC sıcaklık sensörü, M3 pabuçlu" {
+  material "Copper" (density: 8900 kg/m3)
+  color "#c9ccd1"
+  bought
+
+  // rough: M3 halka pabuçlu NTC, ürün seçilmedi. Vida ile sırt levhasına basar.
+  param lug_t = 0.8 mm in 0.5..1.2 mm "Pabuç kalınlığı"
+  param barrel_d = 3.6 mm in 3..5 mm "Kovan çapı"
+
+  sketch lug_plan on xy {
+    ring = circle(d: 6.6 mm)
+    neck = rect(8 mm, 3.4 mm, center: [-5 mm, 0])
+    bore = circle(d: 3.3 mm)
+    lug = ring + neck - bore
+  }
+  lug = extrude(lug_plan, lug_t)
+  sketch barrel_plan on yz(-19 mm) { disc = circle(d: barrel_d, center: [0, barrel_d / 2]) }
+  barrel = extrude(barrel_plan, 11.5 mm)
+  color barrel "#20242a"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame top = place(origin: [0, 0, lug_t], z: [0, 0, 1])
+}

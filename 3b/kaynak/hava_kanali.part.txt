@@ -1,0 +1,36 @@
+partdown 3
+part "Hava kanalı" {
+  material "PETG"
+  color "#aeb6c0"
+  made by print(walls: 3, infill: 30)
+  or made by injection_mold, material "ABS"
+
+  // Fanı soğutucuya bağlar. Soğutucu canlı olabilir, plastik onu gövdeden ayırır.
+  param sink = 100 mm in 90..110 mm "Soğutucu kenarı"
+  param deck = 12 mm in 10..20 mm "Taban yüksekliği"
+  param gap = 0.4 mm in 0.2..0.8 mm "Boşluk"
+  param ear = 3.1 mm in 3..4 mm "Kulak kalınlığı"
+
+  sketch plan on xy {
+    outline = rect(sink + 2 * gap + 2 * ear, 104 mm, corner: 2 mm)
+    air = rect(88 mm, 88 mm, corner: 30 mm)
+    deck_shape = outline - air
+  }
+  deck_body = extrude(plan, deck)
+
+  // İki yan kulak, soğutucuyu iki yandan tutar.
+  sketch ears_plan on xy {
+    one = rect(ear, 90 mm, center: [sink / 2 + gap + ear / 2, 0])
+    ears = one + mirror(one, across: y)
+  }
+  ears = extrude(ears_plan, 48 mm)
+
+  fan_taps = hole(deck_body.bottom, at: grid(center: [0, 0], count: [2, 2], step: [82.5 mm, 82.5 mm]), thread: "M4", depth: 9 mm)
+  right_screws = hole(ears.right, at: [[-35 mm, 45 mm], [35 mm, 45 mm]], d: 3.4 mm, depth: ear, countersink_d: 6.2 mm)
+  left_screws = hole(ears.left, at: [[-35 mm, 45 mm], [35 mm, 45 mm]], d: 3.4 mm, depth: ear, countersink_d: 6.2 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame sink_seat = place(origin: [0, 0, deck], z: [0, 0, 1])
+  frame right_heads = axis(right_screws, at: ears.right)
+  frame left_heads = axis(left_screws, at: ears.left)
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "M2,5 silindir başlı vida" {
+  material "304 stainless"
+  color "#a9afb7"
+  designation "ISO 4762 M2.5 x {length:mm}"
+  bought
+
+  param length = 10 mm in 4..30 mm "Boy"
+  sketch shank_plan on xy { rod = circle(d: 2.5 mm) }
+  shank = extrude(shank_plan, length, down: true)
+  sketch head_plan on xy { disc = circle(d: 4.5 mm) }
+  head = extrude(head_plan, 2.5 mm)
+  socket_plan_hole = hole(head.top, at: [0, 0], d: 2 mm, depth: 1.1 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

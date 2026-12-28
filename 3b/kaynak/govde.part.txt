@@ -1,0 +1,90 @@
+partdown 3
+part "Alt gövde" {
+  material "PETG"
+  color "#d5d9de"
+  made by print(walls: 3, infill: 20)
+  or made by laser then bend, material "6061-T6"
+  or made by injection_mold, material "ABS"
+
+  param width = 240 mm in 230..250 mm "Genişlik"
+  param depth = 190 mm in 180..220 mm "Derinlik"
+  param height = 76 mm in 70..90 mm "Yükseklik"
+  param wall = 3 mm in 2.4..5 mm "Duvar"
+  param base_t = 4 mm in 3..6 mm "Taban"
+  param fan_x = -62 mm in -65..-58 mm "Fan merkezi"
+  param estop_d = 22.3 mm in 16..30.5 mm "Acil stop deliği"
+
+  // Üstü açık kutu.
+  sketch plan on xy { outline = rect(width, depth, corner: 8 mm) }
+  box = extrude(plan, height)
+  inside = shell(open: box.top, wall: wall, except: [[box.bottom, base_t]])
+
+  // Fanın alttan emdiği ızgara.
+  sketch grille on box.bottom {
+    disc = circle(d: 88 mm, center: [fan_x, 0])
+    ring_a = circle(d: 76.5 mm, center: [fan_x, 0]) - circle(d: 71.5 mm, center: [fan_x, 0])
+    ring_b = circle(d: 58.5 mm, center: [fan_x, 0]) - circle(d: 53.5 mm, center: [fan_x, 0])
+    ring_c = circle(d: 38.5 mm, center: [fan_x, 0]) - circle(d: 33.5 mm, center: [fan_x, 0])
+    bar_x = rect(92 mm, 3 mm, center: [fan_x, 0])
+    bar_y = rect(3 mm, 92 mm, center: [fan_x, 0])
+    open = disc - ring_a - ring_b - ring_c - bar_x - bar_y
+  }
+  inlet = cut(grille, depth: base_t)
+
+  // Fan ve hava kanalını alttan tutan M4 delikler.
+  fan_holes = hole(box.bottom, at: grid(center: [fan_x, 0], count: [2, 2], step: [82.5 mm, 82.5 mm]), d: 4.5 mm, depth: base_t)
+
+  // Sıcak havanın çıktığı yarıklar, ön ve arka duvarda.
+  sketch vents_plan on xz {
+    one = slot(from: [fan_x - 45 mm, 44 mm], to: [fan_x - 45 mm, 68 mm], width: 5 mm)
+    vents = repeat(one, at: row(from: [0, 0], to: [90 mm, 0], count: 11))
+  }
+  vents = cut(vents_plan)
+
+  // Nucleo kartının üç ayağı.
+  sketch posts_plan on xy(base_t - 0.5 mm) {
+    posts = repeat(circle(d: 7 mm), at: [[25.87 mm, 16.5 mm], [74.13 mm, 15.2 mm], [58.89 mm, -35.5 mm]])
+  }
+  posts = extrude(posts_plan, 12.5 mm)
+  nucleo_holes = hole(posts.top, at: [[25.87 mm, 16.5 mm], [74.13 mm, 15.2 mm], [58.89 mm, -35.5 mm]], thread: "M2.5", depth: 9 mm)
+
+  // Güç kartı ayaklarının vidaları alttan girer.
+  leg_holes = hole(box.bottom, at: [[0.5 mm, -48 mm], [0.5 mm, 48 mm], [99 mm, -48 mm], [99 mm, 48 mm]], d: 3.4 mm, depth: base_t)
+
+  // Ön panelde acil durdurma butonu.
+  estop_hole = hole(box.front, at: [55 mm, 40 mm], d: estop_d, depth: wall)
+
+  // Arka panelde kaynak girişi için iki 4 mm soket.
+  jack_holes = hole(box.back, at: [[-70 mm, 40 mm], [-89 mm, 40 mm]], d: 8 mm, depth: wall)
+
+  // USB ve 12 V kabloları için üstten açık çentik.
+  sketch notch_plan on box.back { notch = rect(25 mm, 24 mm, center: [-32.5 mm, height - 8 mm]) }
+  cable_notch = cut(notch_plan, depth: wall)
+
+  // Kapak anahtarının iki vidası.
+  switch_holes = hole(box.right, at: [[60.25 mm, 54 mm], [69.75 mm, 54 mm]], d: 2.4 mm, depth: wall)
+
+  // Ön yüz yazıları.
+  sketch label on box.front {
+    name = text("MOSFET GÜÇ ÇEVRİMİ", height: 6 mm, font: bold, at: [fan_x, 24 mm], align: center)
+    stop = text("ACİL DURDURMA", height: 4 mm, font: bold, at: [55 mm, 66 mm], align: center)
+  }
+  lettering = cut(label, depth: 0.6 mm)
+  color lettering.floor "#2b2f36"
+
+  frame fan_seat = place(origin: [fan_x, 0, base_t], z: [0, 0, 1])
+  frame fan_screws = axis(fan_holes, at: box.bottom)
+  frame leg_screws = axis(leg_holes, at: box.bottom)
+  frame leg_a = place(origin: [0.5 mm, 0, base_t], z: [0, 0, 1])
+  frame leg_b = place(origin: [99 mm, 0, base_t], z: [0, 0, 1])
+  frame nucleo_seat = place(origin: [15 mm, -38 mm, 16 mm], z: [0, 0, 1])
+  frame estop_seat = place(box.front, at: [55 mm, 40 mm])
+  frame jack_seats = axis(jack_holes, at: box.back)
+  frame switch_seat = place(origin: [width / 2 - wall, 65 mm, 54 mm], z: [-1, 0, 0], x: [0, -1, 0])
+  frame switch_screws = axis(switch_holes, at: box.right)
+  frame rim = place(origin: [0, 0, height], z: [0, 0, 1])
+  frame foot_1 = place(origin: [-105 mm, -80 mm, 0], z: [0, 0, -1])
+  frame foot_2 = place(origin: [105 mm, -80 mm, 0], z: [0, 0, -1])
+  frame foot_3 = place(origin: [-105 mm, 80 mm, 0], z: [0, 0, -1])
+  frame foot_4 = place(origin: [105 mm, 80 mm, 0], z: [0, 0, -1])
+}

@@ -1,0 +1,50 @@
+partdown 3
+part "NUCLEO-F401RE" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#f1f3f4"
+  bought
+
+  // ST UM1724 mekanik çizimi: 70 x 82,5 mm. Başlangıç noktası sol alt köşe.
+  param width = 70 mm in 68..72 mm "Genişlik"
+  param depth = 82.5 mm in 80..85 mm "Boy"
+  sketch plan on xy {
+    outline = polygon([[0, 2 mm], [13.5 mm, 2 mm], [15.5 mm, 0], [44.5 mm, 0], [46.5 mm, 2 mm], [width, 2 mm], [width, depth], [0, depth]])
+    // ST-LINK bölümünü ayıran çizgi.
+    split_a = rect(16 mm, 1 mm, center: [8 mm, 57.5 mm])
+    split_b = slot(from: [19 mm, 57.5 mm], to: [38 mm, 57.5 mm], width: 1 mm)
+    split_c = rect(16 mm, 1 mm, center: [width - 8 mm, 57.5 mm])
+    board = outline - split_a - split_b - split_c
+  }
+  board = extrude(plan, 1.6 mm)
+  mounts = hole(board.top, at: [[10.87 mm, 54.5 mm], [59.13 mm, 53.2 mm], [43.89 mm, 2.5 mm]], d: 3.2 mm)
+
+  // rough: konnektör ve entegre yükseklikleri yaklaşık, alt yüzdeki pim uçları çizilmedi.
+  sketch morpho_plan on board.top { strips = rect(5.1 mm, 48.3 mm, center: [4.51 mm, 27.9 mm]) + rect(5.1 mm, 48.3 mm, center: [65.49 mm, 27.9 mm]) }
+  morpho = extrude(morpho_plan, 2.5 mm)
+  sketch pins_plan on morpho.top {
+    left_pins = repeat(rect(0.64 mm, 0.64 mm), at: grid(center: [4.51 mm, 27.9 mm], count: [2, 19], step: [2.54 mm, 2.54 mm]))
+    right_pins = repeat(rect(0.64 mm, 0.64 mm), at: grid(center: [65.49 mm, 27.9 mm], count: [2, 19], step: [2.54 mm, 2.54 mm]))
+  }
+  morpho_pins = extrude(pins_plan, 6 mm)
+  sketch arduino_plan on board.top {
+    sockets = rect(2.5 mm, 20.3 mm, center: [10.87 mm, 31.7 mm]) + rect(2.5 mm, 15.2 mm, center: [10.87 mm, 11.4 mm]) + rect(2.5 mm, 25.4 mm, center: [59.13 mm, 38.2 mm]) + rect(2.5 mm, 20.3 mm, center: [59.13 mm, 13.9 mm])
+  }
+  arduino = extrude(arduino_plan, 8.5 mm)
+  sketch chips_plan on board.top { chips = rect(10 mm, 10 mm, center: [32.4 mm, 24.1 mm], turn: 45 deg) + rect(7 mm, 7 mm, center: [35 mm, 67.3 mm]) }
+  chips = extrude(chips_plan, 1.4 mm)
+  sketch usb_plan on board.top { usb = rect(7.7 mm, 9.2 mm, center: [47.1 mm, depth - 3.1 mm]) }
+  usb = extrude(usb_plan, 4 mm)
+  sketch user_plan on board.top { base = rect(6 mm, 6 mm, center: [26.7 mm, 53.2 mm]) }
+  user_button = extrude(user_plan, 4 mm)
+  sketch reset_plan on board.top { base = rect(6 mm, 6 mm, center: [43.2 mm, 53.2 mm]) }
+  reset_button = extrude(reset_plan, 4 mm)
+  color morpho "#26292e"
+  color morpho_pins "#d9b44a"
+  color arduino "#26292e"
+  color chips "#1d1f22"
+  color usb "#c3c7cc"
+  color user_button "#2f6fd0"
+  color reset_button "#26292e"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame screws = axis(mounts, at: board.top)
+}
