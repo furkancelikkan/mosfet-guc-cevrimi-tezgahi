@@ -1,0 +1,35 @@
+* iki_kol : lab kaynagi CC modunda, cikis kondansatoru 1000uF (VARSAYIM)
+.model dut VDMOS(nchan vto=3.2 kp=6 rd=0.12 rs=0.02 rg=5 cgs=300p cgdmax=300p cgdmin=30p cjo=300p is=1e-12 n=1.1 rb=0.03)
+.model ss  VDMOS(nchan vto=3 kp=60 rd=8m rs=2m rg=3 cgs=2n cgdmax=1n cgdmin=100p cjo=1n is=1e-12 rb=5m)
+.model dz d(is=1e-9 n=1.05 bv=60 rs=0.05)
+* CC kaynak: 8 A akim kaynagi + 12 V gerilim siniri + cikis kondansatoru
+Icc 0 nout 8
+Vlim nl 0 12
+Dl nout nl dz
+Cout nout nc 1000u ic=1.5
+Resr nc 0 30m
+Lk nout vp 1u ic=0
+Rk vp vpx 10m
+M1 vpx g1 s1 dut
+MS1 s1 gs1 sh1 ss
+Rsh1 sh1 0 10m
+Vg1 g1 0 PULSE(0 12 1m 200n 200n 2m 5)
+Vgs1 gs1 0 PULSE(0 12 1m 200n 200n 2m 5)
+Rinj1 12v s1 1k
+V12 12v 0 12
+M2 vpx g2 s2 dut
+MS2 s2 gs2 sh2 ss
+Rsh2 sh2 0 10m
+Vg2 g2 0 PWL(0 12 1.05m 12 1.0502m 0 2.95m 0 2.9502m 12)
+Vgs2 gs2 0 PWL(0 12 1.05m 12 1.0502m 0 2.95m 0 2.9502m 12)
+Rinj2 12v s2 1k
+.control
+tran 0.2u 4m uic
+wrdata iki_kol.txt i(Lk) v(sh1) v(vpx) v(s1)
+meas tran ipk1 max v(sh1) from=0.9m to=2m
+meas tran von find v(vpx) at=2m
+meas tran s1off find v(s1) at=3.5m
+meas tran vpoff find v(vpx) at=3.5m
+quit
+.endc
+.end

@@ -1,0 +1,7 @@
+firmware/test
+firmware/nasa_dene
+__pycache__/
+*.raw
+*.npz
+device_minutes.csv
+cohort.csv

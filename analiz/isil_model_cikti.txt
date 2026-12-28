@@ -1,0 +1,26 @@
+1) Sogutucusuz (NASA tipi), kilif 45->125 C
+   P=8 W: isitma 27 s, soguma 100 s
+   P=14 W: isitma 13 s, soguma 100 s
+2) Kanal iletimiyle, sogutuculu, 3+3 s, 10 A
+   IRF520N ISIL KACAK | 80 K icin gereken akim 7.9 A
+   IRF540N P=5.0 W dTj=8 K | 80 K icin gereken akim 25.2 A
+   IRFZ44N P=1.9 W dTj=4 K | 80 K icin gereken akim 36.2 A
+3) IRF520N parca dagilimi: 80 K ve 100 K icin akim, ve akim %5 fazla olursa
+   R25=0.15 RthJC=2.0 hedef 80 K: I=11.03 A P=33 W; +%5 akim -> 97 K
+   R25=0.15 RthJC=2.0 hedef 100 K: I=11.67 A P=41 W; +%5 akim -> 126 K
+   R25=0.15 RthJC=3.1 hedef 80 K: I=9.16 A P=23 W; +%5 akim -> 97 K
+   R25=0.15 RthJC=3.1 hedef 100 K: I=9.70 A P=28 W; +%5 akim -> 127 K
+   R25=0.2 RthJC=2.0 hedef 80 K: I=9.55 A P=33 W; +%5 akim -> 97 K
+   R25=0.2 RthJC=2.0 hedef 100 K: I=10.11 A P=41 W; +%5 akim -> 126 K
+   R25=0.2 RthJC=3.1 hedef 80 K: I=7.94 A P=23 W; +%5 akim -> 97 K
+   R25=0.2 RthJC=3.1 hedef 100 K: I=8.40 A P=28 W; +%5 akim -> 127 K
+4) sure duyarliligi (R25 .2, RthJC 3.1, 8 A)
+   ton=toff=1 s: dTj=75 K, Tjmax=113, soguma sonu kalan 3.15 K
+   ton=toff=2 s: dTj=80 K, Tjmax=116, soguma sonu kalan 1.44 K
+   ton=toff=3 s: dTj=82 K, Tjmax=118, soguma sonu kalan 0.59 K
+   ton=toff=5 s: dTj=84 K, Tjmax=119, soguma sonu kalan 0.09 K
+5) dogrusal bolge (sabit guc) ile 80 K:
+   IRF520N: 23 W, 10 A ile VDS=2.3 V
+   IRF540N: 50 W, 10 A ile VDS=5.0 V
+   IRFZ44N: 41 W, 10 A ile VDS=4.1 V
+6) 6 s cevrimde toplam sure: {2000: '3 sa', 10000: '17 sa', 20000: '33 sa', 100000: '167 sa'}

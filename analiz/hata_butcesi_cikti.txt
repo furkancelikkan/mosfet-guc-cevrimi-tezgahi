@@ -1,0 +1,16 @@
+IRF520N 0,200 ohm, Kelvin uclar bacakta: toplam +-%0.84  (tek standart sapma yerine sinir degerlerin karekok toplami)
+     sicaklik okuma/esitleme (+-1.0 K)                    %0.70
+     gerilim kanali kaymasi (1.0 mV)                      %0.06
+     sont kaymasi (50 ppm/K x 20 K)                       %0.10
+     akim kanali kaymasi (0,3 mV / 80 mV)                 %0.37
+     ADC niceleme (12 bit, 3,3 V, 16 ort., bolucu 2)      %0.01
+     temas direnci degisimi (0.5 mOhm)                    %0.25
+IRF520N 0,200 ohm, Kelvin yok: toplam +-%2.63  (tek standart sapma yerine sinir degerlerin karekok toplami)
+IRFZ44N 17,5 mohm, Kelvin uclar bacakta: toplam +-%3.05  (tek standart sapma yerine sinir degerlerin karekok toplami)
+     sicaklik okuma/esitleme (+-1.0 K)                    %0.70
+     gerilim kanali kaymasi (1.0 mV)                      %0.71
+     sont kaymasi (50 ppm/K x 20 K)                       %0.10
+     akim kanali kaymasi (0,3 mV / 80 mV)                 %0.37
+     ADC niceleme (12 bit, 3,3 V, 16 ort., bolucu 2)      %0.08
+     temas direnci degisimi (0.5 mOhm)                    %2.86
+IRFZ44N 17,5 mohm, Kelvin yok: toplam +-%28.59  (tek standart sapma yerine sinir degerlerin karekok toplami)
