@@ -1,31 +1,34 @@
-# MOSFET güç çevrimi tezgâhı
+# MOSFET Power Cycling Bench
 
-IRF520N numunelerini kendi iletim kaybıyla ısıtıp soğutan, RDS(on) kaymasından yaşlanmayı izleyen iki kollu deney düzeneği.
+A two-leg test bench that heats and cools IRF520N samples with their own conduction loss and tracks ageing through the drift of on-resistance, RDS(on).
 
-**Durum: ön tasarım (v0.1).** Bütün sayılar hesap veya benzetimdir. Kart üretilmedi, ölçüm yapılmadı, yazılım gerçek karta yüklenmedi.
+**Status: preliminary design (v0.1).** All figures come from calculation or simulation. The board has not been built, nothing has been measured, and the firmware has not run on a target board.
 
-![Tezgâhın kesiti](3b/08_kesit.png)
+![Section view of the bench](3b/08_kesit.png)
 
-| Büyüklük | Hedef |
+| Quantity | Target |
 |---|---|
-| Akım | 8–10 A, iki kol sırayla |
-| Yonga sıcaklık salınımı | yaklaşık 80 K |
-| Çevrim | 3 s ısıtma, 3 s soğutma |
-| RDS(on) kaymasında belirsizlik | bütçe ±%0,8 |
+| Current | 8–10 A, alternating between two legs |
+| Junction temperature swing | about 80 K |
+| Cycle | 3 s heating, 3 s cooling |
+| Uncertainty of RDS(on) drift | ±0.8 % (error budget) |
 
-## Klasörler
+## Contents
 
-- `D3_Tasarim_Raporu_v0.1.md`: tasarım kararları, hesaplar ve açık sorular
-- `analiz/`: ısıl model ve hata bütçesi (Python, numpy ve scipy ister)
-- `benzetim/`: tek ve iki kollu güç devresi (ngspice)
-- `firmware/`: sağlık göstergesi ve durum makinesi (C11), bilgisayarda sınanır
-- `3b/`: gövde ve yerleşim (STEP, 3MF)
+- [`docs/design-summary.md`](docs/design-summary.md): design decisions, results and open questions
+- [`D3_Tasarim_Raporu_v0.1.md`](D3_Tasarim_Raporu_v0.1.md): full design report, in Turkish
+- `analiz/`: thermal model and error budget (Python, needs numpy and scipy)
+- `benzetim/`: single-leg and two-leg power circuit (ngspice)
+- `firmware/`: health indicator and state machine (C11), unit-tested on a PC
+- `3b/`: enclosure and layout (STEP, 3MF)
 
-## Çalıştırma
+Folder names and code comments are in Turkish.
+
+## Run
 
     cd firmware && make
     cd analiz && python3 isil_model.py
 
-## Veri kaynağı
+## Data source
 
-NASA Ames MOSFET Thermal Overstress verisi depoda yoktur. Yazılım denemesinde kullanılan dakika özetleri üçüncü bir kişinin lisanssız deposundan geldiği için dosyalar ve onlardan çizilen grafik buraya konmadı.
+The NASA Ames MOSFET Thermal Overstress data set is not included. The per-minute summaries used to try out the firmware came from a third party's unlicensed repository, so those files and the plot made from them are left out.
